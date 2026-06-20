@@ -31,6 +31,7 @@ import {
   Menu,
   Moon,
   PanelLeft,
+  Phone,
   PhoneCall,
   Plus,
   Radar,
@@ -40,6 +41,7 @@ import {
   Sheet,
   ShieldCheck,
   Shuffle,
+  Smartphone,
   Sparkles,
   Sun,
   Trophy,
@@ -49,7 +51,7 @@ import {
   X
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { CSSProperties, FormEvent, ReactNode, useEffect, useMemo, useState } from "react";
+import { CSSProperties, FormEvent, ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 type Role = "admin" | "agent";
@@ -403,21 +405,58 @@ export default function LoanFlowApp() {
   const [selectedReport, setSelectedReport] = useState("Monthly Report");
   const [draggedLeadId, setDraggedLeadId] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(false);
+  const [authPhone, setAuthPhone] = useState("");
+  const [authOtp, setAuthOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [authError, setAuthError] = useState("");
   const [emi, setEmi] = useState({ amount: 500000, rate: 10.5, tenure: 60 });
   const [commission, setCommission] = useState({ amount: 1200000, rate: 1.75 });
 
   useEffect(() => {
     const storedLeads = localStorage.getItem("loanflow-next-leads");
-    const storedRole = localStorage.getItem("loanflow-next-role") as Role | null;
     const storedTheme = localStorage.getItem("loanflow-next-theme");
     if (storedLeads) {
       setLeads(JSON.parse(storedLeads) as Lead[]);
     }
-    if (storedRole) {
-      setRole(storedRole);
-    }
     if (storedTheme) {
       setTheme(storedTheme);
+    }
+
+    const client = supabase;
+    if (client) {
+      // Check current active session and restore session
+      client.auth.getSession().then(({ data: { session } }) => {
+        if (session?.user) {
+          client
+            .from("profiles")
+            .select("role, active")
+            .eq("id", session.user.id)
+            .single<ProfileRow>()
+            .then(({ data: profile, error }) => {
+              if (!error && profile && profile.active) {
+                showDashboard(profile.role);
+              }
+            });
+        }
+      });
+
+      // Handle auth state changes
+      const { data: { subscription } } = client.auth.onAuthStateChange((_event, session) => {
+        if (!session) {
+          setPage("landing");
+          setRole("agent");
+          localStorage.removeItem("loanflow-next-role");
+        }
+      });
+
+      return () => {
+        subscription.unsubscribe();
+      };
+    } else {
+      const storedRole = localStorage.getItem("loanflow-next-role") as Role | null;
+      if (storedRole) {
+        setRole(storedRole);
+      }
     }
   }, []);
 
@@ -472,38 +511,78 @@ export default function LoanFlowApp() {
     setToast(`${nextRole === "admin" ? "Agency admin" : "Agent"} session started`);
   }
 
-  async function loginWithSupabase(event: FormEvent<HTMLFormElement>, expectedRole: Role) {
-    event.preventDefault();
+  const resetAuthState = useCallback(() => {
+    setAuthPhone("");
+    setAuthOtp("");
+    setOtpSent(false);
+    setAuthError("");
+    setAuthLoading(false);
+  }, []);
 
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const email = String(formData.get("email") || "").trim();
-    const password = String(formData.get("password") || "");
+  async function sendOtp(phone: string, expectedRole: Role) {
+    setAuthError("");
 
     if (!supabase) {
-      console.warn("Supabase not configured. Falling back to local demo mode.");
-      form.reset();
-      showDashboard(expectedRole);
-      setToast(`${expectedRole === "admin" ? "Agency admin" : "Agent"} session started (Demo Mode)`);
+      setAuthError("Supabase is not configured. Please define NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in your .env.local file.");
+      return;
+    }
+
+    if (!phone || phone.length < 10) {
+      setAuthError("Please enter a valid phone number.");
+      return;
+    }
+
+    const formattedPhone = phone.startsWith("+") ? phone : `+91${phone.replace(/\D/g, "")}`;
+
+    setAuthLoading(true);
+
+    try {
+      const { error } = await supabase.auth.signInWithOtp({ phone: formattedPhone });
+
+      if (error) {
+        setAuthError(error.message || "Failed to send OTP. Please try again.");
+        return;
+      }
+
+      setOtpSent(true);
+      setAuthPhone(formattedPhone);
+      setToast("OTP sent to your phone number!");
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : "Failed to send OTP.";
+      setAuthError(msg);
+    } finally {
+      setAuthLoading(false);
+    }
+  }
+
+  async function verifyOtp(phone: string, token: string, expectedRole: Role) {
+    setAuthError("");
+
+    if (!supabase) {
+      setAuthError("Supabase is not configured. Please define NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in your .env.local file.");
+      return;
+    }
+
+    if (!token || token.length < 6) {
+      setAuthError("Please enter the 6-digit OTP.");
       return;
     }
 
     setAuthLoading(true);
 
     try {
-      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-        email,
-        password
+      const { data: authData, error: verifyError } = await supabase.auth.verifyOtp({
+        phone,
+        token,
+        type: "sms"
       });
 
-      if (authError || !authData.user) {
-        console.warn("Supabase auth failed. Falling back to local demo mode:", authError?.message);
-        form.reset();
-        showDashboard(expectedRole);
-        setToast(`${expectedRole === "admin" ? "Agency admin" : "Agent"} session started (Demo Mode)`);
+      if (verifyError || !authData.user) {
+        setAuthError(verifyError?.message || "OTP verification failed. Please check the code and try again.");
         return;
       }
 
+      // Check profile exists and has correct role
       const { data: profile, error: profileError } = await supabase
         .from("profiles")
         .select("role, active")
@@ -512,38 +591,29 @@ export default function LoanFlowApp() {
 
       if (profileError || !profile) {
         await supabase.auth.signOut();
-        console.warn("No Supabase profile found. Falling back to local demo mode.");
-        form.reset();
-        showDashboard(expectedRole);
-        setToast(`${expectedRole === "admin" ? "Agency admin" : "Agent"} session started (Demo Mode)`);
+        setAuthError("No profile found for this phone number. Contact your administrator.");
         return;
       }
 
       if (!profile.active) {
         await supabase.auth.signOut();
-        console.warn("Inactive Supabase profile. Falling back to local demo mode.");
-        form.reset();
-        showDashboard(expectedRole);
-        setToast(`${expectedRole === "admin" ? "Agency admin" : "Agent"} session started (Demo Mode)`);
+        setAuthError("Your account has been deactivated. Contact your administrator.");
         return;
       }
 
       if (profile.role !== expectedRole) {
         await supabase.auth.signOut();
-        console.warn(`Role mismatch (expected ${expectedRole}, got ${profile.role}). Falling back to local demo mode.`);
-        form.reset();
-        showDashboard(expectedRole);
-        setToast(`${expectedRole === "admin" ? "Agency admin" : "Agent"} session started (Demo Mode)`);
+        setAuthError(
+          `Access denied. This phone number is registered as '${profile.role}' but you are trying to login as '${expectedRole}'.`
+        );
         return;
       }
 
-      form.reset();
+      resetAuthState();
       showDashboard(profile.role);
-    } catch (e) {
-      console.warn("Supabase login exception. Falling back to local demo mode:", e);
-      form.reset();
-      showDashboard(expectedRole);
-      setToast(`${expectedRole === "admin" ? "Agency admin" : "Agent"} session started (Demo Mode)`);
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : "Verification failed.";
+      setAuthError(msg);
     } finally {
       setAuthLoading(false);
     }
@@ -622,13 +692,22 @@ export default function LoanFlowApp() {
   }
 
   if (page === "agent-login" || page === "agency-login") {
+    const loginRole: Role = page === "agent-login" ? "agent" : "admin";
     return (
       <>
         <div className="ambient" />
         <AuthPage
-          type={page === "agent-login" ? "agent" : "admin"}
-          onBack={() => setPage("landing")}
-          onSubmit={loginWithSupabase}
+          type={loginRole}
+          onBack={() => { resetAuthState(); setPage("landing"); }}
+          onSendOtp={(phone) => sendOtp(phone, loginRole)}
+          onVerifyOtp={(phone, token) => verifyOtp(phone, token, loginRole)}
+          onResendOtp={(phone) => { setOtpSent(false); setAuthOtp(""); sendOtp(phone, loginRole); }}
+          phone={authPhone}
+          otp={authOtp}
+          otpSent={otpSent}
+          authError={authError}
+          onPhoneChange={setAuthPhone}
+          onOtpChange={setAuthOtp}
           theme={theme}
           onTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")}
           loading={authLoading}
@@ -835,14 +914,30 @@ export default function LoanFlowApp() {
 function AuthPage({
   type,
   onBack,
-  onSubmit,
+  onSendOtp,
+  onVerifyOtp,
+  onResendOtp,
+  phone,
+  otp,
+  otpSent,
+  authError,
+  onPhoneChange,
+  onOtpChange,
   theme,
   onTheme,
   loading
 }: {
   type: Role;
   onBack: () => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>, role: Role) => void;
+  onSendOtp: (phone: string) => void;
+  onVerifyOtp: (phone: string, token: string) => void;
+  onResendOtp: (phone: string) => void;
+  phone: string;
+  otp: string;
+  otpSent: boolean;
+  authError: string;
+  onPhoneChange: (value: string) => void;
+  onOtpChange: (value: string) => void;
   theme: string;
   onTheme: () => void;
   loading: boolean;
@@ -854,7 +949,7 @@ function AuthPage({
         <h2>{type === "admin" ? "Control teams, permissions, reports, and revenue." : "Focus on follow-ups, documents, and closures."}</h2>
         {type === "admin" ? (
           <div className="security-stack">
-            <div><ShieldCheck /><span>2FA Ready</span></div>
+            <div><ShieldCheck /><span>Phone OTP Auth</span></div>
             <div><KeyRound /><span>JWT Sessions</span></div>
             <div><LockKeyhole /><span>RBAC</span></div>
             <div><Clock /><span>15 min session timeout</span></div>
@@ -865,30 +960,111 @@ function AuthPage({
           </div>
         )}
       </div>
-      <form className="auth-card" onSubmit={(event) => onSubmit(event, type)}>
+      <div className="auth-card">
         <IconButton label="Back to home" onClick={onBack}><ArrowLeft /></IconButton>
         <h2>{type === "admin" ? "Agency Login" : "Agent Login"}</h2>
-        <p>{type === "admin" ? "Secure admin access with Supabase role validation." : "Access assigned leads, follow-ups, documents, and commission reports."}</p>
+        <p>{type === "admin" ? "Secure admin access with phone OTP verification." : "Access assigned leads, follow-ups, documents, and commission reports."}</p>
         <div className="secure-strip">
-          <span><ShieldCheck /> Encrypted auth</span>
+          <span><Smartphone /> Phone OTP</span>
           <span><LockKeyhole /> RBAC protected</span>
           <button className="theme-chip" type="button" onClick={onTheme}>
             {theme === "dark" ? <Sun /> : <Moon />}
             {theme === "dark" ? "Light" : "Dark"}
           </button>
         </div>
-        <label>{type === "admin" ? "Admin Email" : "Email"}<input type="email" name="email" placeholder={type === "admin" ? "admin@loanflow.com" : "agent@loanflow.com"} required /></label>
-        <label>Password<input type="password" name="password" placeholder="Enter password" minLength={6} required /></label>
-        {type === "agent" && (
-          <div className="form-row">
-            <label className="inline-check"><input type="checkbox" /> Remember me</label>
-            <a href="#forgot">Forgot password?</a>
+
+        {!isSupabaseConfigured && (
+          <div className="auth-warning">
+            <CircleX />
+            <span>
+              Supabase is not configured. Please define <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in <code>.env.local</code>.
+            </span>
           </div>
         )}
-        <button className="primary-button full-button" type="submit" disabled={loading}>
-          {loading ? "Authenticating..." : type === "admin" ? "Authenticate" : "Login to Portal"}
-        </button>
-      </form>
+
+        {authError && (
+          <div className="auth-error">
+            <CircleX />
+            <span>{authError}</span>
+          </div>
+        )}
+
+        {!otpSent ? (
+          /* Step 1: Phone number input */
+          <>
+            <label>
+              {type === "admin" ? "Admin Phone Number" : "Phone Number"}
+              <div className="phone-input-group">
+                <span className="phone-prefix">+91</span>
+                <input
+                  type="tel"
+                  placeholder="98765 43210"
+                  value={phone.replace(/^\+91/, "")}
+                  onChange={(e) => onPhoneChange(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                  maxLength={10}
+                  required
+                  autoFocus
+                  disabled={!isSupabaseConfigured}
+                />
+              </div>
+            </label>
+            <button
+              className="primary-button full-button"
+              type="button"
+              disabled={loading || !isSupabaseConfigured || phone.replace(/\D/g, "").length < 10}
+              onClick={() => onSendOtp(phone)}
+            >
+              {loading ? (
+                <><span className="spinner" /> Sending OTP...</>
+              ) : (
+                <><Phone /> Send OTP</>
+              )}
+            </button>
+          </>
+        ) : (
+          /* Step 2: OTP verification */
+          <>
+            <div className="otp-sent-info">
+              <Phone />
+              <span>OTP sent to <b>+91 {phone.replace(/^\+91/, "").replace(/(\d{5})(\d{5})/, "$1 $2")}</b></span>
+            </div>
+            <label>
+              Enter 6-digit OTP
+              <input
+                type="text"
+                inputMode="numeric"
+                placeholder="000000"
+                value={otp}
+                onChange={(e) => onOtpChange(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                maxLength={6}
+                required
+                autoFocus
+                className="otp-input"
+              />
+            </label>
+            <button
+              className="primary-button full-button"
+              type="button"
+              disabled={loading || otp.length < 6}
+              onClick={() => onVerifyOtp(phone.startsWith("+") ? phone : `+91${phone}`, otp)}
+            >
+              {loading ? (
+                <><span className="spinner" /> Verifying...</>
+              ) : (
+                <><ShieldCheck /> Verify & Login</>
+              )}
+            </button>
+            <div className="form-row">
+              <button className="ghost-button" type="button" onClick={() => onResendOtp(phone)}>
+                <RefreshCw /> Resend OTP
+              </button>
+              <button className="ghost-button" type="button" onClick={onBack}>
+                Change Number
+              </button>
+            </div>
+          </>
+        )}
+      </div>
     </section>
   );
 }
