@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanFlow CRM | Loan Agency Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ai_studio_code.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="ambient"></div>
+
+    <section id="landing-page" class="page page-active">
+        <nav class="top-nav">
+            <a class="brand" href="#landing-page" aria-label="LoanFlow home">
+                <span class="brand-mark">LF</span>
+                <span>Loan<span>Flow</span></span>
+            </a>
+            <button class="icon-button mobile-menu-toggle" type="button" aria-label="Open menu" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="nav-links" id="landing-nav">
+                <a href="#features">Features</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#testimonials">Customers</a>
+                <button class="ghost-button" type="button" onclick="showPage('agent-login')">Agent Login</button>
+                <button class="primary-button" type="button" onclick="showPage('agency-login')">Agency Login</button>
+            </div>
+        </nav>
+
+        <header class="hero section-grid">
+            <div class="hero-copy">
+                <span class="eyebrow">Loan Agency Management System</span>
+                <h1>Manage Loan Leads Smarter & Faster</h1>
+                <p>Run lead intake, agent assignment, document collection, loan tracking, reports, and commissions from one polished fintech CRM.</p>
+                <div class="button-row">
+                    <button class="primary-button" type="button" onclick="showPage('agent-login')">
+                        <i data-lucide="user-round"></i>
+                        Agent Login
+                    </button>
+                    <button class="secondary-button" type="button" onclick="showPage('agency-login')">
+                        <i data-lucide="building-2"></i>
+                        Agency Login
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual" aria-label="LoanFlow dashboard preview">
+                <div class="preview-toolbar">
+                    <span></span><span></span><span></span>
+                    <strong>Live Pipeline</strong>
+                </div>
+                <div class="preview-metrics">
+                    <article>
+                        <small>Total Leads</small>
+                        <strong>1,482</strong>
+                        <span>+18.4%</span>
+                    </article>
+                    <article>
+                        <small>Revenue</small>
+                        <strong>INR 12.5L</strong>
+                        <span>+9.8%</span>
+                    </article>
+                </div>
+                <div class="preview-chart">
+                    <span style="height: 36%"></span>
+                    <span style="height: 64%"></span>
+                    <span style="height: 52%"></span>
+                    <span style="height: 82%"></span>
+                    <span style="height: 68%"></span>
+                    <span style="height: 92%"></span>
+                </div>
+                <div class="preview-list">
+                    <div><b>Rahul Sharma</b><small>Personal Loan</small><em>New</em></div>
+                    <div><b>Anita Verma</b><small>Home Loan</small><em>Processing</em></div>
+                    <div><b>Karan Mehta</b><small>Business Loan</small><em>Approved</em></div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section id="features" class="content-section">
+                <div class="section-heading">
+                    <span class="eyebrow">Everything Connected</span>
+                    <h2>Built for modern loan teams</h2>
+                    <p>Clean, fast modules for every stage of loan distribution and follow-up.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="glass-card">
+                        <i data-lucide="users"></i>
+                        <h3>Lead Management</h3>
+                        <p>Create, qualify, assign, filter, and track leads through the full loan journey.</p>
+                    </article>
+                    <article class="glass-card">
+                        <i data-lucide="radar"></i>
+                        <h3>Agent Tracking</h3>
+                        <p>Monitor conversion, score, commission, and activity timelines by agent.</p>
+                    </article>
+                    <article class="glass-card">
+                        <i data-lucide="phone-call"></i>
+                        <h3>Customer Follow-up</h3>
+                        <p>Plan callbacks, reminders, WhatsApp touchpoints, and customer milestones.</p>
+                    </article>
+                    <article class="glass-card">
+                        <i data-lucide="git-branch"></i>
+                        <h3>Loan Status Monitoring</h3>
+                        <p>Move leads from new to disbursed with visual status boards.</p>
+                    </article>
+                    <article class="glass-card">
+                        <i data-lucide="bar-chart-3"></i>
+                        <h3>Analytics Dashboard</h3>
+                        <p>Track leads per month, approval rate, distribution, and growth trends.</p>
+                    </article>
+                    <article class="glass-card">
+                        <i data-lucide="download"></i>
+                        <h3>Reports Export</h3>
+                        <p>Generate daily, weekly, monthly, agent performance, and revenue reports.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="workflow" class="content-section">
+                <div class="section-heading">
+                    <span class="eyebrow">Loan Lifecycle</span>
+                    <h2>From lead to disbursal</h2>
+                </div>
+                <div class="workflow">
+                    <article><span>01</span><b>Lead Submitted</b></article>
+                    <article><span>02</span><b>Assigned to Agent</b></article>
+                    <article><span>03</span><b>Document Collection</b></article>
+                    <article><span>04</span><b>Verification</b></article>
+                    <article><span>05</span><b>Bank Processing</b></article>
+                    <article><span>06</span><b>Approved / Rejected</b></article>
+                    <article><span>07</span><b>Disbursed</b></article>
+                </div>
+            </section>
+
+            <section class="stats-band">
+                <article><strong>5,000+</strong><span>Total Loans Processed</span></article>
+                <article><strong>150+</strong><span>Active Agents</span></article>
+                <article><strong>INR 12Cr+</strong><span>Monthly Revenue</span></article>
+                <article><strong>98%</strong><span>Success Rate</span></article>
+            </section>
+
+            <section id="testimonials" class="content-section">
+                <div class="section-heading">
+                    <span class="eyebrow">Trusted Operations</span>
+                    <h2>Made for high-volume agencies</h2>
+                </div>
+                <div class="testimonial-grid">
+                    <article class="testimonial">
+                        <p>"LoanFlow gave our agents a clear follow-up rhythm and reduced missed documentation by half."</p>
+                        <b>Priya Menon</b>
+                        <span>Branch Manager</span>
+                    </article>
+                    <article class="testimonial">
+                        <p>"The pipeline view makes every pending approval visible. Our admin team finally has one truth."</p>
+                        <b>Arun Krishnan</b>
+                        <span>Agency Owner</span>
+                    </article>
+                    <article class="testimonial">
+                        <p>"Commission tracking and reports helped us reward top performers without manual spreadsheets."</p>
+                        <b>Neha Jain</b>
+                        <span>Operations Lead</span>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div>
+                <a class="brand" href="#landing-page">
+                    <span class="brand-mark">LF</span>
+                    <span>Loan<span>Flow</span></span>
+                </a>
+                <p>Premium loan agency CRM for admins, agents, and customer follow-ups.</p>
+            </div>
+            <div>
+                <a href="#features">About</a>
+                <a href="mailto:contact@loanflow.example">Contact</a>
+                <a href="#privacy">Privacy Policy</a>
+            </div>
+        </footer>
+    </section>
+
+    <section id="agent-login" class="page auth-page">
+        <div class="auth-visual">
+            <span class="eyebrow">Agent Portal</span>
+            <h2>Focus on follow-ups, documents, and closures.</h2>
+            <div class="mini-pipeline">
+                <span>New</span><span>Docs</span><span>Verify</span><span>Close</span>
+            </div>
+        </div>
+        <form class="auth-card" onsubmit="loginUser(event, 'agent')">
+            <button class="icon-button back-button" type="button" onclick="showPage('landing-page')" aria-label="Back to home">
+                <i data-lucide="arrow-left"></i>
+            </button>
+            <h2>Agent Login</h2>
+            <p>Access assigned leads, follow-ups, documents, and commission reports.</p>
+            <label>Email
+                <input type="email" name="email" placeholder="agent@loanflow.com" required>
+            </label>
+            <label>Password
+                <input type="password" name="password" placeholder="Enter password" minlength="6" required>
+            </label>
+            <div class="form-row">
+                <label class="inline-check"><input type="checkbox"> Remember me</label>
+                <a href="#forgot">Forgot password?</a>
+            </div>
+            <button class="primary-button full-button" type="submit">Login to Portal</button>
+            <span class="form-error" data-form-error></span>
+        </form>
+    </section>
+
+    <section id="agency-login" class="page auth-page">
+        <div class="auth-visual admin-auth">
+            <span class="eyebrow">Agency Admin</span>
+            <h2>Control teams, permissions, reports, and revenue.</h2>
+            <div class="security-stack">
+                <div><i data-lucide="shield-check"></i><span>2FA Ready</span></div>
+                <div><i data-lucide="key-round"></i><span>JWT Sessions</span></div>
+                <div><i data-lucide="lock-keyhole"></i><span>RBAC</span></div>
+            </div>
+        </div>
+        <form class="auth-card" onsubmit="loginUser(event, 'admin')">
+            <button class="icon-button back-button" type="button" onclick="showPage('landing-page')" aria-label="Back to home">
+                <i data-lucide="arrow-left"></i>
+            </button>
+            <h2>Agency Login</h2>
+            <p>Secure admin access with agency validation and two-factor verification.</p>
+            <label>Agency ID
+                <input type="text" name="agencyId" placeholder="LF-9921" required>
+            </label>
+            <label>Admin Email
+                <input type="email" name="email" placeholder="admin@loanflow.com" required>
+            </label>
+            <label>Password
+                <input type="password" name="password" placeholder="Enter password" minlength="6" required>
+            </label>
+            <label>2FA Code
+                <input type="text" name="code" placeholder="123456" maxlength="6" pattern="[0-9]{6}" required>
+            </label>
+            <button class="primary-button full-button" type="submit">Authenticate</button>
+            <span class="form-error" data-form-error></span>
+        </form>
+    </section>
+
+    <section id="dashboard-app" class="page app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#landing-page">
+                <span class="brand-mark">LF</span>
+                <span>Loan<span>Flow</span></span>
+            </a>
+            <nav class="sidebar-menu" id="sidebar-menu"></nav>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                    <i data-lucide="moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+                <button class="danger-button" type="button" onclick="logoutUser()">
+                    <i data-lucide="log-out"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="workspace-header">
+                <div>
+                    <button class="icon-button sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+                        <i data-lucide="panel-left"></i>
+                    </button>
+                    <span class="eyebrow" id="role-eyebrow">Agent Workspace</span>
+                    <h1 id="workspace-title">Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="ghost-button" type="button" onclick="openModal('notification-modal')">
+                        <i data-lucide="bell"></i>
+                        Notifications
+                        <span class="dot"></span>
+                    </button>
+                    <button class="primary-button" type="button" onclick="openModal('lead-modal')">
+                        <i data-lucide="plus"></i>
+                        New Lead
+                    </button>
+                </div>
+            </header>
+
+            <section id="view-dashboard" class="app-view active-view">
+                <div class="metric-grid" id="metric-grid"></div>
+                <div class="dashboard-grid">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h2>Leads per Month</h2>
+                            <button class="icon-button" type="button" aria-label="Refresh"><i data-lucide="refresh-cw"></i></button>
+                        </div>
+                        <div class="bar-chart" id="leads-chart"></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h2>Approval Rate</h2>
+                            <span class="status-pill approved">72%</span>
+                        </div>
+                        <div class="donut-row">
+                            <div class="donut" style="--value: 72"></div>
+                            <div>
+                                <b>Strong approval trend</b>
+                                <p>Personal and business loans are driving this month's disbursal growth.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="panel wide-panel">
+                        <div class="panel-header">
+                            <h2>Recent Activity</h2>
+                            <button class="ghost-button compact" type="button" onclick="navigateTo('reports')">Export</button>
+                        </div>
+                        <div class="activity-list" id="activity-list"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="view-leads" class="app-view">
+                <div class="module-header">
+                    <div>
+                        <h2>Lead Management</h2>
+                        <p>Create, assign, search, and filter every lead in your agency pipeline.</p>
+                    </div>
+                    <button class="primary-button" type="button" onclick="openModal('lead-modal')">
+                        <i data-lucide="plus"></i>
+                        Create Lead
+                    </button>
+                </div>
+                <div class="filter-bar">
+                    <label class="search-field">
+                        <i data-lucide="search"></i>
+                        <input id="lead-search" type="search" placeholder="Search leads by customer, mobile, or ID" oninput="renderLeadTable()">
+                    </label>
+                    <select id="status-filter" onchange="renderLeadTable()">
+                        <option value="All">All Statuses</option>
+                        <option>New</option>
+                        <option>Contacted</option>
+                        <option>Documents Pending</option>
+                        <option>Verification</option>
+                        <option>Processing</option>
+                        <option>Approved</option>
+                        <option>Rejected</option>
+                        <option>Disbursed</option>
+                    </select>
+                    <select id="loan-filter" onchange="renderLeadTable()">
+                        <option value="All">All Loan Types</option>
+                        <option>Personal Loan</option>
+                        <option>Home Loan</option>
+                        <option>Business Loan</option>
+                        <option>Vehicle Loan</option>
+                        <option>Education Loan</option>
+                    </select>
+                </div>
+                <div class="table-shell">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lead ID</th>
+                                <th>Customer Name</th>
+                                <th>Mobile</th>
+                                <th>Loan Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Agent</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lead-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="view-customers" class="app-view">
+                <div class="module-header">
+                    <div>
+                        <h2>Customer Profile</h2>
+                        <p>Personal information, loan history, documents, and follow-up timeline.</p>
+                    </div>
+                    <select id="customer-select" onchange="renderCustomerProfile()"></select>
+                </div>
+                <div id="customer-profile" class="customer-layout"></div>
+            </section>
+
+            <section id="view-agents" class="app-view">
+                <div class="module-header">
+                    <div>
+                        <h2>Agent Tracking</h2>
+                        <p>Performance score, closures, conversion, commission, and activity timeline.</p>
+                    </div>
+                </div>
+                <div class="agent-grid" id="agent-grid"></div>
+                <article class="panel">
+                    <div class="panel-header">
+                        <h2>Top Performing Agents</h2>
+                        <span class="status-pill processing">Leaderboard</span>
+                    </div>
+                    <div id="leaderboard" class="leaderboard"></div>
+                </article>
+            </section>
+
+            <section id="view-pipeline" class="app-view">
+                <div class="module-header">
+                    <div>
+                        <h2>Loan Pipeline Board</h2>
+                        <p>Drag cards across statuses to update the pipeline.</p>
+                    </div>
+                </div>
+                <div class="kanban-board" id="kanban-board"></div>
+            </section>
+
+            <section id="view-documents" class="app-view">
+                <div class="module-header">
+                    <div>
+                        <h2>Documents</h2>
+                        <p>Aadhaar, PAN, salary slips, bank statements, and verification state.</p>
+                    </div>
+                </div>
+                <div class="document-grid" id="document-grid"></div>
+            </section>
+
+            <section id="view-reports" class="app-view">
+                <div class="module-header">
+                    <div>
+                        <h2>Reports</h2>
+                        <p>Generate reports and export operational data.</p>
+                    </div>
+                    <div class="button-row">
+                        <button class="secondary-button" type="button" onclick="exportReport('PDF')"><i data-lucide="file-down"></i> PDF</button>
+                        <button class="secondary-button" type="button" onclick="exportReport('Excel')"><i data-lucide="sheet"></i> Excel</button>
+                        <button class="secondary-button" type="button" onclick="exportReport('CSV')"><i data-lucide="database"></i> CSV</button>
+                    </div>
+                </div>
+                <div class="report-grid">
+                    <article class="panel report-card" onclick="selectReport('Daily Report')"><i data-lucide="calendar-days"></i><h3>Daily Report</h3><p>Lead movement and follow-ups due today.</p></article>
+                    <article class="panel report-card" onclick="selectReport('Weekly Report')"><i data-lucide="calendar-range"></i><h3>Weekly Report</h3><p>Closures, pending docs, and approval movement.</p></article>
+                    <article class="panel report-card" onclick="selectReport('Monthly Report')"><i data-lucide="calendar-clock"></i><h3>Monthly Report</h3><p>Disbursal revenue, growth, and branch summary.</p></article>
+                    <article class="panel report-card" onclick="selectReport('Agent Performance Report')"><i data-lucide="trophy"></i><h3>Agent Performance</h3><p>Agent score, conversion, and commission payout.</p></article>
+                    <article class="panel report-card" onclick="selectReport('Revenue Report')"><i data-lucide="indian-rupee"></i><h3>Revenue Report</h3><p>Commission, bank payouts, and monthly revenue.</p></article>
+                </div>
+                <article class="panel">
+                    <div class="panel-header">
+                        <h2 id="selected-report-title">Monthly Report</h2>
+                        <span class="status-pill approved" id="export-status">Ready</span>
+                    </div>
+                    <div class="table-shell embedded">
+                        <table>
+                            <thead><tr><th>Metric</th><th>Current</th><th>Previous</th><th>Change</th></tr></thead>
+                            <tbody id="report-table"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section id="view-tools" class="app-view">
+                <div class="module-header">
+                    <div>
+                        <h2>Premium Tools</h2>
+                        <p>Auto assignment, EMI calculator, commission calculator, and audit logs.</p>
+                    </div>
+                </div>
+                <div class="tools-grid">
+                    <article class="panel">
+                        <div class="panel-header"><h2>Lead Auto Assignment</h2><span class="status-pill approved">Enabled</span></div>
+                        <div id="assignment-list" class="assignment-list"></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-header"><h2>Loan EMI Calculator</h2></div>
+                        <div class="calculator">
+                            <label>Loan Amount<input id="emi-principal" type="number" value="500000" oninput="calculateEmi()"></label>
+                            <label>Interest Rate (%)<input id="emi-rate" type="number" value="10.5" step="0.1" oninput="calculateEmi()"></label>
+                            <label>Tenure (Months)<input id="emi-tenure" type="number" value="60" oninput="calculateEmi()"></label>
+                            <output id="emi-output">INR 10,747 / month</output>
+                        </div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-header"><h2>Commission Calculator</h2></div>
+                        <div class="calculator">
+                            <label>Disbursed Amount<input id="commission-amount" type="number" value="1200000" oninput="calculateCommission()"></label>
+                            <label>Commission Rate (%)<input id="commission-rate" type="number" value="1.75" step="0.05" oninput="calculateCommission()"></label>
+                            <output id="commission-output">INR 21,000</output>
+                        </div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-header"><h2>Audit Logs</h2><span class="status-pill processing">Live</span></div>
+                        <div class="activity-list" id="audit-list"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="view-settings" class="app-view">
+                <div class="module-header">
+                    <div>
+                        <h2>Settings</h2>
+                        <p>Agency profile, branch management, roles, permissions, and security.</p>
+                    </div>
+                </div>
+                <div class="settings-grid">
+                    <article class="panel">
+                        <h2>Agency Settings</h2>
+                        <label>Agency Name<input value="LoanFlow Financial Services"></label>
+                        <label>Primary Branch<input value="Chennai Central"></label>
+                        <label>Support Email<input value="support@loanflow.example"></label>
+                    </article>
+                    <article class="panel">
+                        <h2>Branch Management</h2>
+                        <div class="check-list">
+                            <label><input type="checkbox" checked> Chennai Central</label>
+                            <label><input type="checkbox" checked> Bengaluru North</label>
+                            <label><input type="checkbox"> Hyderabad West</label>
+                        </div>
+                    </article>
+                    <article class="panel">
+                        <h2>User Roles</h2>
+                        <div class="permission-list">
+                            <span>Admin <b>Full Access</b></span>
+                            <span>Manager <b>Reports + Agents</b></span>
+                            <span>Agent <b>Assigned Leads</b></span>
+                        </div>
+                    </article>
+                    <article class="panel">
+                        <h2>System Settings</h2>
+                        <div class="check-list">
+                            <label><input type="checkbox" checked> Email Notifications</label>
+                            <label><input type="checkbox" checked> SMS Notifications</label>
+                            <label><input type="checkbox" checked> Two Factor Authentication</label>
+                            <label><input type="checkbox" checked> Session Timeout</label>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <div id="lead-modal" class="modal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Create Lead</h2>
+                <button class="icon-button" type="button" onclick="closeModal('lead-modal')" aria-label="Close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="lead-form" onsubmit="createLead(event)">
+                <div class="form-grid">
+                    <label>Customer Name<input name="customer" required placeholder="Customer name"></label>
+                    <label>Mobile Number<input name="mobile" required placeholder="+91 98765 43210"></label>
+                    <label>Email<input name="email" type="email" placeholder="customer@example.com"></label>
+                    <label>Address<input name="address" placeholder="City, State"></label>
+                    <label>Loan Type
+                        <select name="loanType">
+                            <option>Personal Loan</option>
+                            <option>Home Loan</option>
+                            <option>Business Loan</option>
+                            <option>Vehicle Loan</option>
+                            <option>Education Loan</option>
+                        </select>
+                    </label>
+                    <label>Loan Amount<input name="amount" type="number" min="10000" required placeholder="500000"></label>
+                    <label>Monthly Income<input name="income" type="number" min="0" placeholder="65000"></label>
+                    <label>Employment Type
+                        <select name="employment">
+                            <option>Salaried</option>
+                            <option>Self Employed</option>
+                            <option>Business Owner</option>
+                            <option>Student</option>
+                        </select>
+                    </label>
+                    <label>Select Agent
+                        <select name="agent" id="lead-agent-select"></select>
+                    </label>
+                    <label>Priority Level
+                        <select name="priority">
+                            <option>High</option>
+                            <option selected>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </label>
+                    <label>Due Date<input name="dueDate" type="date"></label>
+                    <label>Remarks<textarea name="remarks" rows="3" placeholder="Customer notes"></textarea></label>
+                </div>
+                <div class="modal-actions">
+                    <button class="ghost-button" type="button" onclick="closeModal('lead-modal')">Cancel</button>
+                    <button class="primary-button" type="submit">Save Lead</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification-modal" class="modal" aria-hidden="true">
+        <div class="modal-card slim-modal">
+            <div class="modal-header">
+                <h2>Notification Center</h2>
+                <button class="icon-button" type="button" onclick="closeModal('notification-modal')" aria-label="Close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div id="notification-list" class="notification-list"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="ai_studio_code.js"></script>
+</body>
+</html>
